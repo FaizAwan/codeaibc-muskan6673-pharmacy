@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaStack — Pharmacy &amp; Medical Store System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="main-nav">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/features.html">Features</a>
+      <a href="pages/services.html">Services</a>
+      <a href="pages/pricing.html">Pricing</a>
+      <a href="pages/contact.html">Contact</a>
+      <a class="btn btn-primary" href="pages/login.html">Open the app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>Run your medical store without a scattered register.</h1>
+      <p>PharmaStack keeps medicines, batches, expiry dates, sales, udhaar and daily cash in one place — built for Pakistani pharmacies.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="pages/login.html">Open the demo app</a>
+        <a class="btn btn-ghost btn-lg" href="pages/pricing.html">See pricing</a>
+      </div>
+      <p class="hero-note">Demo data lives only in this browser. No real passwords or card details are collected.</p>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="panel-row"><span>Medicines in stock</span><strong id="heroMeds">—</strong></div>
+      <div class="panel-row"><span>Expiring within 60 days</span><strong id="heroExpiring">—</strong></div>
+      <div class="panel-row"><span>Udhaar outstanding</span><strong id="heroUdhaar">—</strong></div>
+      <div class="panel-row"><span>Today's sales</span><strong id="heroSales">—</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2 class="section-title">What you can do</h2>
+  <div class="card-grid">
+    <article class="card"><h3>Batch &amp; expiry tracking</h3><p>Every medicine is stored by batch number and expiry date. Expired stock is flagged automatically.</p></div>
+    <article class="card"><h3>Sales that update stock</h3><p>Each sale reduces the batch quantity, so your shelf count stays honest.</p></div>
+    <article class="card"><h3>Udhaar ledger</h3><p>Record credit given and received per customer, with a running balance.</p></div>
+    <article class="card"><h3>Daily cash closing</h3><p>Close the day with counted cash, sales and expenses side by side.</p></article>
+    <article class="card"><h3>Barcode labels</h3><p>Print sheet-style labels for any medicine in your catalogue.</p></div>
+    <article class="card"><h3>Printable reports</h3><p>Every list can be printed, and all data can be exported or imported as JSON.</p></article>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="cta-strip">
+    <div>
+      <h2>Do you want to make this DYNAMIC?</h2>
+      <p>Right now the data lives only in this browser. The next step is Python and PostgreSQL with real logins and a live server.</p>
+    </div>
+    <a class="btn btn-accent btn-lg" href="pages/dynamic.html">See the upgrade steps</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <p class="brand"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</p>
+      <p>A demo pharmacy management system. Sample data is for learning only.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="pages/about.html">About</a>
+      <a href="pages/features.html">Features</a>
+      <a href="pages/services.html">Services</a>
+      <a href="pages/contact.html">Contact</a>
+    </nav>
+    <p>© <span id="year"></span> PharmaStack demo. All amounts in PKR.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

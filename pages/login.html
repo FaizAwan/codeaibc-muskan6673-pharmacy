@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — PharmaStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</a>
+    <nav id="mainNav" class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="signup.html">Sign up</a>
+    </nav>
+  </div>
+</header>
+<main class="container section narrow">
+  <h1>Log in</h1>
+  <p>Demo login: choose a role, no password needed. The role decides which modules you see.</p>
+  <form id="loginForm" class="form" novalidate>
+    <div class="field">
+      <label for="lName">Your name</label>
+      <input id="lName" name="name" value="Ahmed Raza" required>
+      <p class="field-error" hidden>Please enter your name.</p>
+    </div>
+    <fieldset class="field">
+      <legend>Role</legend>
+      <div class="role-grid">
+        <label class="role-option"><input type="radio" name="role" value="owner" checked><span>Owner<br><small>Full access</small></span></label>
+        <label class="role-option"><input type="radio" name="role" value="salesman"><span>Salesman<br><small>Counter work</small></span></label>
+        <label class="role-option"><input type="radio" name="role" value="superadmin"><span>Super admin<br><small>Tenants &amp; plans</small></span></label>
+      </div>
+    </fieldset>
+    <button class="btn btn-primary btn-lg" type="submit">Enter the app</button>
+    <p class="form-status" id="loginStatus" role="status"></p>
+  </form>
+</main>
+<footer class="site-footer"><div class="container"><p>© <span data-year></span> PharmaStack demo. All amounts in PKR.</p></div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

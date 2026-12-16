@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make it dynamic — PharmaStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</a>
+    <nav id="mainNav" class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="btn btn-primary" href="login.html">Open the app</a>
+    </nav>
+  </div>
+</header>
+<main class="container section narrow">
+  <h1>Do you want to make this DYNAMIC?</h1>
+  <p>Right now, this whole system runs in your browser only. Every medicine, sale and rupee you enter is stored in <strong>localStorage on this computer</strong>. Clear the browser data and it is gone; another computer cannot see it; two users cannot work at the same time.</p>
+  <h2>What the next version looks like</h2>
+  <p>The screens stay the same, but the storage file (<code>js/data.js</code>) is replaced by a real server: <strong>Python (Flask or Django) with PostgreSQL</strong>, real logins with hashed passwords, many users and roles at once, and a live server your whole shop can open from any device.</p>
+  <h2>Upgrade steps</h2>
+  <ol class="steps">
+    <li>Design the PostgreSQL schema: tables for all 28 modules with primary and foreign keys (medicines, batches, sales, udhaar, and so on).</li>
+    <li>Build a small Python web server (Flask or Django) with REST endpoints that mirror <code>data.js</code>: list, get, create, update, remove per module.</li>
+    <li>Add real authentication: hashed passwords (bcrypt), server-side sessions, and role checks on every endpoint.</li>
+    <li>Point <code>data.js</code> at the API instead of localStorage — no screen needs to change, because every screen already goes through it.</li>
+    <li>Move the business rules to the server: stock goes down inside a database transaction, so two salesmen can bill at the same time safely.</li>
+    <li>Host it on a live server with HTTPS, daily database backups, and per-tenant accounts for the SaaS side.</li>
+  </ol>
+  <p><a class="btn btn-primary btn-lg" href="login.html">Back to the demo app</a></p>
+</main>
+<footer class="site-footer"><div class="container"><p>© <span data-year></span> PharmaStack demo. All amounts in PKR.</p></div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>

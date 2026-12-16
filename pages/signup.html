@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign up — PharmaStack</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</a>
+    <nav id="mainNav" class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="login.html">Log in</a>
+    </nav>
+  </div>
+</header>
+<main class="container section narrow">
+  <h1>Sign up</h1>
+  <p>Demo only: no real account is created and no password is stored. You will be taken straight into the app.</p>
+  <form id="signupForm" class="form" novalidate>
+    <div class="field">
+      <label for="sStore">Store name</label>
+      <input id="sStore" name="store" required>
+      <p class="field-error" hidden>Please enter a store name.</p>
+    </div>
+    <div class="field">
+      <label for="sName">Your name</label>
+      <input id="sName" name="name" required>
+      <p class="field-error" hidden>Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="sEmail">Email</label>
+      <input id="sEmail" name="email" type="email" required>
+      <p class="field-error" hidden>Please enter a valid email.</p>
+    </div>
+    <button class="btn btn-primary btn-lg" type="submit">Create demo store</button>
+    <p class="form-status" id="signupStatus" role="status"></p>
+  </form>
+</main>
+<footer class="site-footer"><div class="container"><p>© <span data-year></span> PharmaStack demo. All amounts in PKR.</p></div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
