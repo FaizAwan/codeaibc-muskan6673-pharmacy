@@ -3,90 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PharmaStack — Pharmacy &amp; Medical Store System</title>
+<title>CrewClock — Smart Attendance &amp; Payroll</title>
+<meta name="description" content="CrewClock: team attendance, group photo proof and payroll for crews of 300+.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
-    <nav id="mainNav" class="main-nav">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="pages/about.html">About</a>
-      <a href="pages/features.html">Features</a>
-      <a href="pages/services.html">Services</a>
-      <a href="pages/pricing.html">Pricing</a>
-      <a href="pages/contact.html">Contact</a>
-      <a class="btn btn-primary" href="pages/login.html">Open the app</a>
-    </nav>
-  </div>
-</header>
 
-<main>
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1>Run your medical store without a scattered register.</h1>
-      <p>PharmaStack keeps medicines, batches, expiry dates, sales, udhaar and daily cash in one place — built for Pakistani pharmacies.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="pages/login.html">Open the demo app</a>
-        <a class="btn btn-ghost btn-lg" href="pages/pricing.html">See pricing</a>
+<!-- ============ LOGIN ============ -->
+<section id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card" novalidate>
+    <div class="login-brand"><span class="logo" aria-hidden="true">◷</span> CrewClock</div>
+    <h1>Team sign in</h1>
+    <p class="muted">Only accounts created by the owner in Supabase can sign in. There is no public sign-up.</p>
+    <div class="field">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="loginPass">Password</label>
+      <input id="loginPass" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Sign in</button>
+    <p class="form-status" id="loginStatus" role="status"></p>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand"><span class="logo" aria-hidden="true">◷</span> CrewClock</span>
+      <nav class="tabs" aria-label="Main tabs">
+        <button class="tab active" data-tab="today">Today</button>
+        <button class="tab" data-tab="crew">Crew</button>
+        <button class="tab" data-tab="records">Records</button>
+        <button class="tab" data-tab="payroll">Payroll</button>
+      </nav>
+      <div class="topbar-user">
+        <span id="userEmail" class="muted small"></span>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
       </div>
-      <p class="hero-note">Demo data lives only in this browser. No real passwords or card details are collected.</p>
     </div>
-    <div class="hero-panel" aria-hidden="true">
-      <div class="panel-row"><span>Medicines in stock</span><strong id="heroMeds">—</strong></div>
-      <div class="panel-row"><span>Expiring within 60 days</span><strong id="heroExpiring">—</strong></div>
-      <div class="panel-row"><span>Udhaar outstanding</span><strong id="heroUdhaar">—</strong></div>
-      <div class="panel-row"><span>Today's sales</span><strong id="heroSales">—</strong></div>
-    </div>
-  </div>
-</section>
+  </header>
 
-<section class="container section">
-  <h2 class="section-title">What you can do</h2>
-  <div class="card-grid">
-    <article class="card"><h3>Batch &amp; expiry tracking</h3><p>Every medicine is stored by batch number and expiry date. Expired stock is flagged automatically.</p></div>
-    <article class="card"><h3>Sales that update stock</h3><p>Each sale reduces the batch quantity, so your shelf count stays honest.</p></div>
-    <article class="card"><h3>Udhaar ledger</h3><p>Record credit given and received per customer, with a running balance.</p></div>
-    <article class="card"><h3>Daily cash closing</h3><p>Close the day with counted cash, sales and expenses side by side.</p></article>
-    <article class="card"><h3>Barcode labels</h3><p>Print sheet-style labels for any medicine in your catalogue.</p></div>
-    <article class="card"><h3>Printable reports</h3><p>Every list can be printed, and all data can be exported or imported as JSON.</p></article>
-  </div>
-</section>
+  <main class="content">
+    <!-- TODAY -->
+    <section id="tab-today" class="tabpane">
+      <div class="card">
+        <div class="row wrap gap">
+          <div class="field inline">
+            <label for="todayDate">Date</label>
+            <input type="date" id="todayDate">
+          </div>
+          <div class="field inline">
+            <label for="todayCategory">Filter category</label>
+            <select id="todayCategory"><option value="">All categories</option></select>
+          </div>
+          <div class="field inline grow">
+            <label for="todaySearch">Search crew</label>
+            <input type="search" id="todaySearch" placeholder="Search by name…">
+          </div>
+          <button class="btn btn-ghost" id="markAllBtn" type="button">Mark all present (filtered)</button>
+        </div>
+        <div class="row wrap gap" style="margin-top:0.8rem">
+          <div class="field inline">
+            <label for="dayPhoto">Group photo (proof)</label>
+            <input type="file" id="dayPhoto" accept="image/*" capture="environment">
+          </div>
+          <div class="field inline">
+            <label for="dayHeadcount">Headcount on site</label>
+            <input type="number" id="dayHeadcount" min="0" value="0">
+          </div>
+          <div class="field inline grow">
+            <label for="dayNotes">Day notes</label>
+            <input type="text" id="dayNotes" placeholder="Optional notes for this day">
+          </div>
+          <button class="btn btn-ghost" id="saveDayBtn" type="button">Save day info</button>
+        </div>
+        <p class="muted small" id="dayInfoStatus"></p>
+      </div>
 
-<section class="container section">
-  <div class="cta-strip">
-    <div>
-      <h2>Do you want to make this DYNAMIC?</h2>
-      <p>Right now the data lives only in this browser. The next step is Python and PostgreSQL with real logins and a live server.</p>
-    </div>
-    <a class="btn btn-accent btn-lg" href="pages/dynamic.html">See the upgrade steps</a>
-  </div>
-</section>
-</main>
+      <div class="card">
+        <div class="row between">
+          <h2>Mark attendance</h2>
+          <button class="btn btn-primary" id="saveAttBtn">Save attendance</button>
+        </div>
+        <p class="muted small">Tap a status for each person, set overtime hours if any, then Save. Saving twice never creates duplicates.</p>
+        <div id="todayList" class="att-list" aria-live="polite"></div>
+      </div>
+    </section>
 
-<footer class="site-footer">
-  <div class="container foot-grid">
-    <div>
-      <p class="brand"><span class="brand-mark" aria-hidden="true">+</span>PharmaStack</p>
-      <p>A demo pharmacy management system. Sample data is for learning only.</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="pages/about.html">About</a>
-      <a href="pages/features.html">Features</a>
-      <a href="pages/services.html">Services</a>
-      <a href="pages/contact.html">Contact</a>
-    </nav>
-    <p>© <span id="year"></span> PharmaStack demo. All amounts in PKR.</p>
-  </div>
-</footer>
+    <!-- CREW -->
+    <section id="tab-crew" class="tabpane" hidden>
+      <div class="card">
+        <div class="row between wrap gap">
+          <h2>Crew members</h2>
+          <button class="btn btn-primary" id="addEmpBtn">+ Add employee</button>
+        </div>
+        <div class="row wrap gap" style="margin:0.8rem 0">
+          <div class="field inline grow">
+            <label for="crewSearch">Search</label>
+            <input type="search" id="crewSearch" placeholder="Name, job title or phone…">
+          </div>
+          <div class="field inline">
+            <label for="crewCategory">Category</label>
+            <select id="crewCategory"><option value="">All categories</option></select>
+          </div>
+          <div class="field inline">
+            <label for="crewActive">Status</label>
+            <select id="crewActive">
+              <option value="active">Active</option>
+              <option value="inactive">Deactivated</option>
+              <option value="">All</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data" id="crewTable">
+            <thead><tr><th>Name</th><th>Category</th><th>Job title</th><th>Phone</th><th>Salary</th><th>Joined</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="row between" style="margin-top:0.8rem">
+          <span class="muted small" id="crewCount"></span>
+          <div class="row gap">
+            <button class="btn btn-ghost btn-sm" id="crewPrev">Previous</button>
+            <button class="btn btn-ghost btn-sm" id="crewNext">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script src="js/data.js"></script>
-<script src="js/sample-data.js"></script>
-<script src="js/site.js"></script>
+    <!-- RECORDS -->
+    <section id="tab-records" class="tabpane" hidden>
+      <div class="card">
+        <div class="row wrap gap">
+          <div class="field inline">
+            <label for="recMonth">Month</label>
+            <select id="recMonth"></select>
+          </div>
+          <div class="field inline">
+            <label for="recYear">Year</label>
+            <input type="number" id="recYear" min="2020" max="2100">
+          </div>
+          <div class="field inline">
+            <label for="recCategory">Category</label>
+            <select id="recCategory"><option value="">All categories</option></select>
+          </div>
+          <button class="btn btn-ghost" id="recCsvBtn" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Monthly summary</h2>
+        <div id="recSummary" aria-live="polite"></div>
+      </div>
+      <div class="card" id="recDetailCard" hidden>
+        <div class="row between">
+          <h2 id="recDetailTitle">Day-by-day</h2>
+          <button class="btn btn-ghost btn-sm" id="recDetailClose">Close</button>
+        </div>
+        <div id="recDetail"></div>
+      </div>
+    </section>
+
+    <!-- PAYROLL -->
+    <section id="tab-payroll" class="tabpane" hidden>
+      <div class="card">
+        <div class="row wrap gap">
+          <div class="field inline">
+            <label for="payMonth">Month</label>
+            <select id="payMonth"></select>
+          </div>
+          <div class="field inline">
+            <label for="payYear">Year</label>
+            <input type="number" id="payYear" min="2020" max="2100">
+          </div>
+          <button class="btn btn-primary" id="genPayBtn">Generate payroll</button>
+          <span class="run-status" id="runStatus"></span>
+        </div>
+      </div>
+      <div class="card" id="payCard" hidden>
+        <div class="row between wrap gap">
+          <h2>Salary sheet</h2>
+          <div class="row gap wrap">
+            <button class="btn btn-ghost" id="payCsvBtn">Export CSV</button>
+            <button class="btn btn-ghost" id="payPrintBtn">Print sheet</button>
+            <button class="btn btn-ghost" id="savePayBtn">Save draft</button>
+            <button class="btn btn-primary" id="verifyBtn">Verify run</button>
+            <button class="btn btn-accent" id="payBtn">Mark paid</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data" id="payTable">
+            <thead><tr><th>Employee</th><th>Present</th><th>Half</th><th>Absent</th><th>Leave</th><th>OT hrs</th><th>Base</th><th>Overtime</th><th>Deductions</th><th>Net</th></tr></thead>
+            <tbody></tbody>
+            <tfoot><tr id="payTotals"></tr></tfoot>
+          </table>
+        </div>
+        <p class="muted small">Monthly salaries are pro-rated on the days of the month; daily wages are paid per worked day; a half day counts as 0.5. Edit deductions before saving.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+<div id="modalHost"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+<script src="js/crew.js"></script>
+<script src="js/records.js"></script>
+<script src="js/payroll.js"></script>
 </body>
 </html>
